@@ -25,7 +25,9 @@ data class RickAndMortyCharacterDto(
     @SerialName(value="id") val id: Int, //Value= Como se llama en la api
     @SerialName(value="name") val name: String,
     @SerialName(value="status") val status: String,
-    @SerialName(value="species") val species: String
+    @SerialName(value="species") val species: String,
+    //Para la foto
+    @SerialName("image") val imageUrl: String
 )
 
 /**
