@@ -34,11 +34,20 @@ class CharacterScreenViewModel : ViewModel() {
 
                 _uiState.update { currentState ->
                     currentState.copy(
-                        characters = characters
+                        characters = characters,
+                        requestStatus = RequestStatus.Success(characters) //Para q no este en loading todo el rato, hay q actualizar
                     )
                 }
             } catch (e: Exception) {
                 e.printStackTrace()
+                _uiState.update {
+                    //Actualizar si da error
+                    it.copy(
+                        requestStatus = RequestStatus.Error(
+                            e.message ?: "Error desconocido"
+                        )
+                    )
+                }
             }
         }
 
