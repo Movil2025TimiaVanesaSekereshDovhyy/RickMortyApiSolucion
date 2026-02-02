@@ -10,21 +10,42 @@ import kotlinx.coroutines.launch
 import net.iessochoa.sergiocontreras.rickandmortyapi.data.RickAndMortyRepository
 
 
-class CharacterScreenViewModel: ViewModel() {
+class CharacterScreenViewModel : ViewModel() {
     private val _uiState = MutableStateFlow(CharacterScreenUiState())
+
     //Se usa en el CharactersScreen
     val uiState: StateFlow<CharacterScreenUiState> = _uiState.asStateFlow()
 
     init {
-        viewModelScope.launch {
-            val response = RickAndMortyRepository.getCharacters() //El getCharacters declarado en RickAndMortyRepository
-            val characters = response.results //Results = en la clase de los dtos (RickAndMortyResponse)
+        loadCharacters()
+    }
 
-            _uiState.update { currentState ->
-                currentState.copy(
-                    characters = characters
-                )
+    private fun loadCharacters() {
+        viewModelScope.launch {
+
+            // Ponerlo a cargar
+            _uiState.update { it.copy(requestStatus = RequestStatus.IsLoading) }
+
+            try {
+                val response =
+                    RickAndMortyRepository.getCharacters() //El getCharacters declarado en RickAndMortyRepository
+                val characters =
+                    response.results //Results = en la clase de los dtos (RickAndMortyResponse)
+
+                _uiState.update { currentState ->
+                    currentState.copy(
+                        characters = characters
+                    )
+                }
+            } catch (e: Exception) {
+                e.printStackTrace()
             }
         }
+
     }
+
+    fun retry() {
+        loadCharacters()
+    }
+
 }
