@@ -21,6 +21,7 @@ object RickAndMortyRepository {
             .build()
     }
 
+
     //Crear el servicio
     private val retrofitService: RickAndMortyApiService by lazy {
         retrofit.create(RickAndMortyApiService::class.java)
