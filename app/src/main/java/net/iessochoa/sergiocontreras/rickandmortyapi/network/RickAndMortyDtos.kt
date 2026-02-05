@@ -4,14 +4,13 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class RickAndMortyResponse(
+data class RickAndMortyResponse( //TODO SALE DEL MISMO JSON (Mismo url)
     @SerialName(value="info") val pageInfo: PageInfo,
     @SerialName(value="results") val results: List<RickAndMortyCharacterDto>
 )
 
 
 @Serializable //Sale de https://rickandmortyapi.com/api/character
-
 data class PageInfo(
     @SerialName(value="count") val count: Int,
     @SerialName(value="pages") val pages: Int,

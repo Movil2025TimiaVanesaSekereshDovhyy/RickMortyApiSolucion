@@ -10,7 +10,7 @@ object RickAndMortyRepository {
     //La url de la api
     private val baseUrl = "https://rickandmortyapi.com/api/"
 
-    //Crear el retrofit
+    //Crear el retrofit (Singleton, para el ex)
     private val retrofit: Retrofit by lazy {
         Retrofit.Builder()
             .addConverterFactory(Json {
